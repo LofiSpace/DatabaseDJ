@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Create New Playlist</h1>
+    <div id="newPlDiv">
+        <form method="POST">
+            {{form.hidden_tag()}}
+            {% for field in form
+                if field.widget.input_type != 'hidden'%}
+                <p>
+                    {{field.label}}
+                    {{field}}
+                    {% for error in field.errors%}
+                        <span>{{error}}</span>
+                    {% endfor %}
+                </p>
+            {% endfor %}
+            <button type="submit">Create!</button>
+        </form>
+    </div>
+{% endblock %}

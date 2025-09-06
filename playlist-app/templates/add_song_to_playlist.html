@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add a song to {{ playlist.name }}</h1>
+
+{% if form.song.choices %}
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    {% for field in form
+                if field.widget.input_type != 'hidden'%}
+    <p>
+      {{ form.song.label }}
+      {{ form.song() }}
+    </p>
+    {% endfor %}
+    <button type="submit">Add Song</button>
+  </form>
+{% else %}
+  <p>There are no available songs to add. Try adding some songs first!</p>
+{% endif %}
+
+{% endblock %}
